@@ -1,0 +1,4 @@
+# 能力面告警阈值
+wasi_broad_threshold: 10
+export_memory_severity: high
+host_exec_names: [system, exec, spawn]

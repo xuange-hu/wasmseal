@@ -12,10 +12,37 @@ WASM 模块常被当成「沙箱就安全」，但一个 fd_write + proc_exit + 
 
 ```bash
 cd wasmseal
+python -m pip install "wasmseal @ git+https://github.com/xuange-hu/wasmseal@v1"
 python -m wasmseal demo --dir demo-out --format text
 ```
 
-真实输出要点：手写构建 demo.wasm：11 个 import（10 WASI + env.system）、导出 memory → WS001/WS002/WS003 全中
+第一条命令输出：
+
+```text
+wasmseal report
+  sections    : 2
+  imports     : 11  {'import_func': 11, 'export_mem': 1, 'export_func': 1}
+  exports     : 2
+  findings    : 4
+  [import] wasi_snapshot_preview1.fd_write (func)
+  [import] wasi_snapshot_preview1.fd_read (func)
+  [import] wasi_snapshot_preview1.proc_exit (func)
+  [import] wasi_snapshot_preview1.environ_get (func)
+  [import] wasi_snapshot_preview1.args_get (func)
+  [import] wasi_snapshot_preview1.clock_time_get (func)
+  [import] wasi_snapshot_preview1.random_get (func)
+  [import] wasi_snapshot_preview1.path_open (func)
+  [import] wasi_snapshot_preview1.fd_close (func)
+  [import] wasi_snapshot_preview1.fd_seek (func)
+  [import] env.system (func)
+  [export] memory (mem)
+  [export] run (func)
+  [high    ] WS001 broad WASI surface: 10 imports
+  [high    ] WS002 memory exported (writable state reachable by host)
+  [critical] WS003 host process execution import
+  [medium  ] WS004 WASI I/O or process-exit capability
+  note: capabilities are declared surface; runtime behavior is not analyzed
+```
 
 不传 `--format` 默认 text；传 `--format json` 得到结构化结果，两种格式**共用同一 Report**，结论一致。
 `--fail-on` 可设门禁（默认 none，不拦截）；有发现时按严重级返回 exit 1。

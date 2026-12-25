@@ -1,5 +1,8 @@
 # wasmseal
 
+
+[![ci](https://github.com/xuange-hu/wasmseal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/wasmseal/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/wasmseal/releases/tag/v1)
+
 > **WebAssembly 供应链安全** · 零依赖 · 证据式输出 · 两种格式同一结论
 
 ## 定位（一句话）
